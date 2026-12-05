@@ -1,6 +1,6 @@
 ASA S2S with CMAP
 
-access-list MUMBAI-PUNE-VPN-ACL line 1 extended permit ip 192.168.100.0 255.255.255.0 192.168.200.0 255.255.255.0
+access-list MUMBAI-PUNE-VPN line 1 extended permit ip 192.168.100.0 255.255.255.0 192.168.200.0 255.255.255.0
 
 crypto ikev1 policy 10
 authentication pre-share
@@ -10,7 +10,7 @@ group 5
 lifetime 86400
 exit
 
-crypto ikev1 enable outside
+crypto ikev1 enable outside(nameif of WANside)
 
 tunnel-group 200.20.20.10 type ipsec-l2l  (optional)
 tunnel-group 200.20.20.10 ipsec-attributes
