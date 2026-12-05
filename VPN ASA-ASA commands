@@ -20,7 +20,8 @@ exit
 crypto ipsec ikev1 transform-set MUM-PUNE-TSET esp-aes-256 esp-sha-hmac
 crypto ipsec ikev1 transform-set MUM-PUNE-TSET mode transport (optional, by def tunnel)
 
-crypto map MUMBAI-PUNE-CMAP 50 set ikev1 transform-set STRANS
+*In crypto map we need to give peer ip, transform set, ACL and outside interface
+crypto map MUMBAI-PUNE-CMAP 50 set ikev1 transform-set MUMBAI-PUNE-TSET
 crypto map MUMBAI-PUNE-CMAP 50 set peer 200.20.20.10(peer ip add)
 crypto map MUMBAI-PUNE-CMAP 50 match address MUMBAI-PUNE-VPN-ACL
 crypto map MUMBAI-PUNE-CMAP interface outside
