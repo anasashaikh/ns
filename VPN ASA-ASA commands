@@ -12,9 +12,9 @@ exit
 
 crypto ikev1 enable outside(nameif of WANside)
 
-tunnel-group 200.20.20.10 type ipsec-l2l  (optional)
+tunnel-group 200.20.20.10<ip of peer ASA WAN> type ipsec-l2l  (optional)
 tunnel-group 200.20.20.10 ipsec-attributes
-ikev1 pre-shared-key cisco
+ikev1 pre-shared-key cisco<password should be same on both side>
 exit
 
 crypto ipsec ikev1 transform-set STRANS esp-aes-256 esp-sha-hmac
