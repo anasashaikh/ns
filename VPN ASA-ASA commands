@@ -1,0 +1,27 @@
+ASA S2S with CMAP
+
+access-list MUMBAI-PUNE-VPN-ACL line 1 extended permit ip 192.168.100.0 255.255.255.0 192.168.200.0 255.255.255.0
+
+crypto ikev1 policy 10
+authentication pre-share
+encryption aes-256
+hash sha
+group 5
+lifetime 86400
+exit
+
+crypto ikev1 enable outside
+
+tunnel-group 200.20.20.10 type ipsec-l2l  (optional)
+tunnel-group 200.20.20.10 ipsec-attributes
+ikev1 pre-shared-key cisco
+exit
+
+crypto ipsec ikev1 transform-set STRANS esp-aes-256 esp-sha-hmac
+
+crypto map MUMBAI-PUNE-CMAP 50 set ikev1 transform-set STRANS
+crypto map MUMBAI-PUNE-CMAP 50 set peer 200.20.20.10
+crypto map MUMBAI-PUNE-CMAP 50 match address MUMBAI-PUNE-VPN-ACL
+crypto map MUMBAI-PUNE-CMAP interface outside
+
+static routing
