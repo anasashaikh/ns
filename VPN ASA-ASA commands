@@ -20,7 +20,7 @@ exit
 crypto ipsec ikev1 transform-set STRANS esp-aes-256 esp-sha-hmac
 
 crypto map MUMBAI-PUNE-CMAP 50 set ikev1 transform-set STRANS
-crypto map MUMBAI-PUNE-CMAP 50 set peer 200.20.20.10
+crypto map MUMBAI-PUNE-CMAP 50 set peer 200.20.20.10(peer ip add)
 crypto map MUMBAI-PUNE-CMAP 50 match address MUMBAI-PUNE-VPN-ACL
 crypto map MUMBAI-PUNE-CMAP interface outside
 
