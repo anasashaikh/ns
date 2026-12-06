@@ -1,7 +1,8 @@
 ASA S2S with CMAP
-
+Step 1: create ACL in both firewalls
 access-list MUMBAI-PUNE-VPN line 1 extended permit ip 192.168.100.0 255.255.255.0 192.168.200.0 255.255.255.0
 
+Step 2: Ikev1 Phase 1-tunnel/ISAKMP tunnel/managment tunnel
 crypto ikev1 policy 10
 authentication pre-share
 encryption aes-256
@@ -12,6 +13,7 @@ exit
 
 crypto ikev1 enable outside(nameif of WANside)
 
+Step 3: Ikev1 Phase2 tunnel/IPsec tunnel/ Data tunnel
 tunnel-group 200.20.20.10<ip of peer ASA WAN> type ipsec-l2l  (optional)
 tunnel-group 200.20.20.10 ipsec-attributes
 ikev1 pre-shared-key cisco<password should be same on both side>
@@ -20,6 +22,7 @@ exit
 crypto ipsec ikev1 transform-set MUM-PUNE-TSET esp-aes-256 esp-sha-hmac
 crypto ipsec ikev1 transform-set MUM-PUNE-TSET mode transport (optional, by def tunnel)
 
+Step 4: Implementation /Cryptomap
 *In crypto map we need to give peer ip, transform set, ACL and outside interface
            <crypto map name><priority>              
 crypto map MUMBAI-PUNE-CMAP 50 set ikev1 transform-set MUMBAI-PUNE-TSET
