@@ -1,0 +1,33 @@
+IKEv1 CMAP
+===============================
+
+CMAP on ROUTER
+*****************
+
+ip access-list extended MUMBAI-PUNE-IKEv1-VPN
+permit ip 192.168.100.0 0.0.0.255 192.168.200.0 0.0.0.255
+exit
+
+crypto isakmp policy 10
+authentication pre-share
+encryption aes 128
+hash sha 256
+group 5
+lifetime 8400
+exit
+
+crypto isakmp key ccn@vpn address 200.20.20.10
+
+crypto ipsec transform-set MUMBAI-PUNE-TSET esp-aes 256 esp-sha256-hmac
+mode tunnel
+exit
+
+crypto map MUMBAI-PUNE-CMAP 10 ipsec-isakmp
+set transform-set MUMBAI-PUNE-TSET
+match address MUMBAI-PUNE-IKEv1-VPN
+set peer 200.20.20.10
+exit
+
+interface ethernet
+crypto map MUMBAI-PUNE-CMAP
+exit
