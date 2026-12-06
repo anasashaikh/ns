@@ -1,0 +1,36 @@
+ROUTER with GRE + IPsec
+
+ROUTER SVTI
+
+crypto isakmp policy 10
+encryption aes 256
+hash sha256
+authentication pre-share
+group 5
+exit
+
+crypto isakmp key cisco address 200.20.20.10
+
+crypto ipsec transform-set STRANS esp-aes 192 esp-sha256-hmac
+
+crypto ipsec profile R1IPsec
+set transform-set STRANS
+exit
+
+interface tunnel 1
+ip address 10.10.10.10 255.255.255.0
+tunnel source ethernet 0/1
+tunnel destination 200.20.20.10
+tunnel mode gre ip / IPSEC ipv4
+tunnel protection ipsec profile R1IPsec
+exit
+
+dynamic routing
+
+router eigrp 
+no auto summary
+network 192.168.100.0 0.0.0.255
+network 10.10.10.0 0.0.0.255
+exit
+
+
