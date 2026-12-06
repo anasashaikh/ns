@@ -19,7 +19,8 @@ tunnel-group 200.20.20.10 ipsec-attributes
 ikev1 pre-shared-key cisco<password should be same on both side>
 exit
 
-crypto ipsec ikev1 transform-set MUM-PUNE-TSET esp-aes-256 esp-sha-hmac
+//for data security parameter exchage
+crypto ipsec ikev1 transform-set MUM-PUNE-TSET esp-aes-256 esp-sha-hmac 
 crypto ipsec ikev1 transform-set MUM-PUNE-TSET mode transport (optional, by def tunnel)
 
 Step 4: Implementation /Cryptomap
