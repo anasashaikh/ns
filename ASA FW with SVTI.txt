@@ -1,0 +1,39 @@
+ASA FW with SVTI
+==================
+
+crypto ikev1 policy 10
+ authentication pre-share
+ encryption aes-256
+ hash sha
+ group 14
+ lifetime 86400
+
+
+tunnel-group 200.20.20.10 type ipsec-l2l
+tunnel-group 200.20.20.10 ipsec-attributes
+ ikev1 pre-shared-key CCN@VPN
+
+crypto ikev1 enable outside
+
+crypto ipsec ikev1 transform-set MUMBBAI-TSET esp-aes-256 esp-sha-hmac
+
+crypto ipsec profile VTI-PROFILE
+ set ikev1 transform-set MUMBBAI-TSET
+
+
+interface Tunnel 1
+ nameif vti-tunnel
+ ip address 10.10.10.1 255.255.255.252
+ tunnel source interface outside
+ tunnel destination 200.20.20.10
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile VTI-PROFILE
+exit
+
+
+router eigrp 100
+network 192.168.10.0 255.255.255.0     (lan network)
+network 10.10.10.0 255.255.255.0       (tunnel network)
+exit
+
+******default route for internet traffic*****
